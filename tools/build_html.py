@@ -54,7 +54,7 @@ DESC="Hand-poured, personalized paint-your-own plaster kits for kids. Pickup in 
 # Revert after 12/26: set HOLIDAY=False and re-run this script (see css/holiday.css).
 # BFCM_PROMO is the 40% off name kits banner through Sun Nov 29; turn off independently if she says no.
 HOLIDAY=True
-BFCM_PROMO=True
+BFCM_PROMO=False
 # Dino photo: img/dino-mite-{400,600,800,1600}.{jpg,webp}, used by the Dino-Mite shop card and the pickup section.
 # To swap it, replace those 8 files (or rerun tools/make_images.py with a new source) and rerun this script.
 fmt=lambda p:'$%.2f'%p
