@@ -52,9 +52,9 @@ NAME_SIZES='3–5 letters $18 · 6–8 letters $20'
 DESC="Hand-poured, personalized paint-your-own plaster kits for kids. Pickup in North Augusta, SC or shipping nationwide."
 # Holiday 2026 overlay (through Dec 26). Preview only until Rachel OKs it.
 # Revert after 12/26: set HOLIDAY=False and re-run this script (see css/holiday.css).
-# BFCM_PROMO is the 40% off name kits banner through Sun Nov 29; turn off independently if she says no.
+# BFCM_PROMO is the 40% off all orders (code TTB40) banner through Sun Nov 29; set False Mon 11/30.
 HOLIDAY=True
-BFCM_PROMO=False
+BFCM_PROMO=True
 # Dino photo: img/dino-mite-{400,600,800,1600}.{jpg,webp}, used by the Dino-Mite shop card and the pickup section.
 # To swap it, replace those 8 files (or rerun tools/make_images.py with a new source) and rerun this script.
 fmt=lambda p:'$%.2f'%p
@@ -122,7 +122,7 @@ REVIEWS_HTML=(f'''<section class="reviews" id="reviews" aria-labelledby="reviews
 FONTS='https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&amp;family=Quicksand:wght@700&amp;display=swap'
 # Holiday markup. Flags above control what is emitted; regular logos stay in img/.
 if HOLIDAY:
-    HOLIDAY_CSS='<link rel="stylesheet" href="css/holiday.css">\n'
+    HOLIDAY_CSS='<link rel="stylesheet" href="css/holiday.css?v=20261128">\n'
     HEADER_LOGO='<picture><source type="image/webp" srcset="img/logo-holiday-64.webp 1x, img/logo-holiday-128.webp 2x"><img src="img/logo-holiday-128.png" width="58" height="58" alt=""></picture>'
     STORY_LOGO='<picture><source type="image/webp" srcset="img/logo-holiday-240.webp 1x, img/logo-holiday-480.webp 2x"><img src="img/logo-holiday-240.png" srcset="img/logo-holiday-240.png 1x, img/logo-holiday-480.png 2x" width="240" height="240" alt="Three Tiny Brushes holiday logo: three paintbrushes in pink, mint and lavender, wrapped in Christmas lights" loading="lazy" decoding="async"></picture>'
     FOOTER_LOGO='<picture><source type="image/webp" srcset="img/logo-holiday-solid-96.webp"><img src="img/logo-holiday-solid-96.png" width="48" height="48" alt="" loading="lazy"></picture>'
@@ -143,11 +143,11 @@ else:
     HERO_CLASS='hero'
 if BFCM_PROMO:
     BFCM_BANNER=f'''<div class="bfcm-banner" role="region" aria-label="Black Friday weekend offer">
- <p><strong>Black Friday weekend:</strong> 40% off name kits through Sunday, Nov 29. <a href="{SQ}/">Shop name kits</a></p>
+ <p><strong>Black Friday weekend:</strong> 40% off all orders through Sunday, Nov 29, with code <span class="promo-code">TTB40</span> <a href="{SQ}/">Shop now</a></p>
 </div>
 '''
     if not HOLIDAY:
-        HOLIDAY_CSS='<link rel="stylesheet" href="css/holiday.css">\n'
+        HOLIDAY_CSS='<link rel="stylesheet" href="css/holiday.css?v=20261128">\n'
 else:
     BFCM_BANNER=''
 html=f'''<!doctype html>

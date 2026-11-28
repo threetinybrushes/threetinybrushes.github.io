@@ -9,6 +9,7 @@
 .bfcm-banner{background:var(--pink-bg);color:var(--pink-text);text-align:center;padding:10px 20px;font-size:15px;font-weight:800;line-height:1.4;border-bottom:1px solid #F1EAF2}
 .bfcm-banner p{max-width:1160px;margin:0 auto}
 .bfcm-banner a{color:var(--pink-text);font-weight:900;text-underline-offset:2px}
+.bfcm-banner .promo-code{display:inline-block;background:#fff;color:var(--pink-head);border:2px dashed var(--pink-head);border-radius:8px;padding:1px 10px;margin:0 6px 0 2px;letter-spacing:2px;font-weight:900}
 .bfcm-banner a:hover{color:var(--pink-head)}
 
 /* Merry Christmas bar + pastel light string */
