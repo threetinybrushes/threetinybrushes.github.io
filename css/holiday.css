@@ -1,0 +1,41 @@
+/* Holiday 2026 overlay — through Dec 26.
+   Revert after 12/26: set HOLIDAY=False in tools/build_html.py, re-run
+   `python3 tools/build_html.py`, and (optional) delete this file plus
+   img/logo-holiday-* and img/holiday-lights.svg.
+   Black Friday weekend banner (through Sun Nov 29): set BFCM_PROMO=False
+   in tools/build_html.py and re-run. Independent of HOLIDAY. */
+
+/* Black Friday weekend promo — removable if Rachel says no */
+.bfcm-banner{background:var(--pink-bg);color:var(--pink-text);text-align:center;padding:10px 20px;font-size:15px;font-weight:800;line-height:1.4;border-bottom:1px solid #F1EAF2}
+.bfcm-banner p{max-width:1160px;margin:0 auto}
+.bfcm-banner a{color:var(--pink-text);font-weight:900;text-underline-offset:2px}
+.bfcm-banner a:hover{color:var(--pink-head)}
+
+/* Merry Christmas bar + pastel light string */
+.holiday-banner{background:linear-gradient(180deg,#FFFBF7 0%,var(--mint-t) 100%);text-align:center;padding:4px 16px 10px;border-bottom:1px solid #E4F3EA;position:relative}
+.holiday-banner .light-string{display:block;width:100%;max-width:960px;height:28px;margin:0 auto 2px;background:url("../img/holiday-lights.svg") repeat-x center top / 240px 28px}
+.holiday-banner p{font-family:var(--head);font-weight:700;font-size:16px;color:var(--ink);letter-spacing:.02em;line-height:1.3}
+@media (min-width:760px){.holiday-banner p{font-size:18px}.holiday-banner{padding:6px 16px 12px}.holiday-banner .light-string{height:32px;background-size:280px 32px}}
+
+/* Slightly larger header logo so the lights stay readable */
+.site-header .brand img{width:60px;height:60px}
+@media (min-width:760px){.site-header .brand img{width:68px;height:68px}}
+@media (max-width:400px){.site-header .brand img{width:50px;height:50px}}
+
+/* Footer: don't circle-crop the lights */
+.site-footer .brand img{border-radius:0;background:transparent;width:56px;height:56px}
+
+/* Soft snow dots on the hero, brand-pastel (static; no motion) */
+.hero.holiday-hero{background-image:
+ radial-gradient(circle at 12% 22%, rgba(255,255,255,.95) 0 2px, transparent 2.5px),
+ radial-gradient(circle at 28% 68%, rgba(255,255,255,.8) 0 1.5px, transparent 2px),
+ radial-gradient(circle at 47% 18%, rgba(255,255,255,.9) 0 2px, transparent 2.5px),
+ radial-gradient(circle at 63% 54%, rgba(255,255,255,.75) 0 1.5px, transparent 2px),
+ radial-gradient(circle at 81% 30%, rgba(255,255,255,.9) 0 2px, transparent 2.5px),
+ radial-gradient(circle at 91% 72%, rgba(255,255,255,.7) 0 1.5px, transparent 2px),
+ radial-gradient(circle at 18% 88%, rgba(255,255,255,.8) 0 1.5px, transparent 2px),
+ radial-gradient(circle at 72% 86%, rgba(255,255,255,.85) 0 2px, transparent 2.5px)}
+
+/* Holiday gifting line in the hero */
+.gift-line{margin-top:14px;font-weight:800;color:var(--pink-text);font-size:17px;max-width:560px;line-height:1.4}
+@media (min-width:760px){.gift-line{font-size:18px}}

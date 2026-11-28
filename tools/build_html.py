@@ -50,6 +50,11 @@ REVIEWS=[{'quote':'We chose Three Tiny Brushes for the party favors at our daugh
 NAME_PROMPT='Please enter the name you would like to order'
 NAME_SIZES='3–5 letters $18 · 6–8 letters $20'
 DESC="Hand-poured, personalized paint-your-own plaster kits for kids. Pickup in North Augusta, SC or shipping nationwide."
+# Holiday 2026 overlay (through Dec 26). Preview only until Rachel OKs it.
+# Revert after 12/26: set HOLIDAY=False and re-run this script (see css/holiday.css).
+# BFCM_PROMO is the 40% off name kits banner through Sun Nov 29; turn off independently if she says no.
+HOLIDAY=True
+BFCM_PROMO=True
 # Dino photo: img/dino-mite-{400,600,800,1600}.{jpg,webp}, used by the Dino-Mite shop card and the pickup section.
 # To swap it, replace those 8 files (or rerun tools/make_images.py with a new source) and rerun this script.
 fmt=lambda p:'$%.2f'%p
@@ -115,6 +120,36 @@ REVIEWS_HTML=(f'''<section class="reviews" id="reviews" aria-labelledby="reviews
 
 ''' if (REVIEWS or CUSTOMER_PHOTOS) else '')
 FONTS='https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&amp;family=Quicksand:wght@700&amp;display=swap'
+# Holiday markup. Flags above control what is emitted; regular logos stay in img/.
+if HOLIDAY:
+    HOLIDAY_CSS='<link rel="stylesheet" href="css/holiday.css">\n'
+    HEADER_LOGO='<picture><source type="image/webp" srcset="img/logo-holiday-64.webp 1x, img/logo-holiday-128.webp 2x"><img src="img/logo-holiday-128.png" width="58" height="58" alt=""></picture>'
+    STORY_LOGO='<picture><source type="image/webp" srcset="img/logo-holiday-240.webp 1x, img/logo-holiday-480.webp 2x"><img src="img/logo-holiday-240.png" srcset="img/logo-holiday-240.png 1x, img/logo-holiday-480.png 2x" width="240" height="240" alt="Three Tiny Brushes holiday logo: three paintbrushes in pink, mint and lavender, wrapped in Christmas lights" loading="lazy" decoding="async"></picture>'
+    FOOTER_LOGO='<picture><source type="image/webp" srcset="img/logo-holiday-solid-96.webp"><img src="img/logo-holiday-solid-96.png" width="48" height="48" alt="" loading="lazy"></picture>'
+    HOLIDAY_BANNER='''<div class="holiday-banner" role="region" aria-label="Holiday greeting">
+ <div class="light-string" aria-hidden="true"></div>
+ <p>Merry Christmas from Three Tiny Brushes</p>
+</div>
+'''
+    GIFT_LINE='   <p class="gift-line">Personalized name kits make great stocking stuffers.</p>\n'
+    HERO_CLASS='hero holiday-hero'
+else:
+    HOLIDAY_CSS=''
+    HEADER_LOGO='<picture><source type="image/webp" srcset="img/logo-64.webp 1x, img/logo-128.webp 2x"><img src="img/logo-128.png" width="58" height="58" alt=""></picture>'
+    STORY_LOGO='<picture><source type="image/webp" srcset="img/logo-240.webp 1x, img/logo-480.webp 2x"><img src="img/logo-240.png" srcset="img/logo-240.png 1x, img/logo-480.png 2x" width="240" height="240" alt="Three Tiny Brushes logo: three paintbrushes in pink, mint and lavender" loading="lazy" decoding="async"></picture>'
+    FOOTER_LOGO='<picture><source type="image/webp" srcset="img/logo-solid-96.webp"><img src="img/logo-solid-96.png" width="48" height="48" alt="" loading="lazy"></picture>'
+    HOLIDAY_BANNER=''
+    GIFT_LINE=''
+    HERO_CLASS='hero'
+if BFCM_PROMO:
+    BFCM_BANNER=f'''<div class="bfcm-banner" role="region" aria-label="Black Friday weekend offer">
+ <p><strong>Black Friday weekend:</strong> 40% off name kits through Sunday, Nov 29. <a href="{SQ}/">Shop name kits</a></p>
+</div>
+'''
+    if not HOLIDAY:
+        HOLIDAY_CSS='<link rel="stylesheet" href="css/holiday.css">\n'
+else:
+    BFCM_BANNER=''
 html=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -146,13 +181,13 @@ html=f'''<!doctype html>
 <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <link rel="stylesheet" href="css/styles.css">
-<script src="js/monitoring.js" defer></script>
+{HOLIDAY_CSS}<script src="js/monitoring.js" defer></script>
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(',',':'))}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
- <a class="brand" href="#top" aria-label="Three Tiny Brushes, back to top"><picture><source type="image/webp" srcset="img/logo-64.webp 1x, img/logo-128.webp 2x"><img src="img/logo-128.png" width="58" height="58" alt=""></picture><span>Three Tiny Brushes</span></a>
+{BFCM_BANNER}<header class="site-header"><div class="wrap">
+ <a class="brand" href="#top" aria-label="Three Tiny Brushes, back to top">{HEADER_LOGO}<span>Three Tiny Brushes</span></a>
  <nav class="nav" aria-label="Main">
   <a class="link" href="#how">How it works</a>
   <a class="link" href="#story">Our story</a>
@@ -160,16 +195,16 @@ html=f'''<!doctype html>
   <a class="btn btn-p btn-sm" href="{SQ}/">Shop kits</a>
  </nav>
 </div></header>
-
+{HOLIDAY_BANNER}
 <main id="main">
-<div class="hero" id="top">
+<div class="{HERO_CLASS}" id="top">
  <div class="blob blob-a" aria-hidden="true"></div><div class="blob blob-b" aria-hidden="true"></div>
  <div class="wrap">
   <div>
    <p class="kicker">Paint-your-own kits for kids</p>
    <h1>Paint kits made<br><span class="accent">just for them</span></h1>
    <p class="sub">Kids' paint kits, including name kits made with your child's name. Local pickup in North Augusta or shipping.</p>
-   <div class="row"><a class="btn btn-p" href="{SQ}/">Shop the kits</a><a class="btn btn-s" href="#pickup">Pickup &amp; shipping</a></div>
+{GIFT_LINE}   <div class="row"><a class="btn btn-p" href="{SQ}/">Shop the kits</a><a class="btn btn-s" href="#pickup">Pickup &amp; shipping</a></div>
    <ul class="pills" aria-label="Highlights">
     <li class="pill" style="background:var(--pink-t)"><span aria-hidden="true">🎨</span> Name kits, sibling kits &amp; party packs</li>
     <li class="pill" style="background:var(--mint-t)"><span aria-hidden="true">🧼</span> Washable paint</li>
@@ -254,7 +289,7 @@ html=f'''<!doctype html>
 </div></section>
 
 <section class="story" id="story" aria-labelledby="story-title"><div class="wrap story-in">
- <div class="story-logo"><picture><source type="image/webp" srcset="img/logo-240.webp 1x, img/logo-480.webp 2x"><img src="img/logo-240.png" srcset="img/logo-240.png 1x, img/logo-480.png 2x" width="240" height="240" alt="Three Tiny Brushes logo: three paintbrushes in pink, mint and lavender" loading="lazy" decoding="async"></picture></div>
+ <div class="story-logo">{STORY_LOGO}</div>
  <div><p class="kicker">A family project</p><h2 id="story-title">Our story</h2>
  <p>Three Tiny Brushes began when our oldest daughter came to me with a sweet idea: she wanted to start a craft business with her two little sisters. We&rsquo;ve always loved crafting together and making special things for the people we love, so dreaming up craft kits to share felt like a natural next step.</p>
  <p>Together, we designed our logo with three tiny brushes&mdash;one for each of our girls, in their favorite color. Every kit is created and packaged by hand and holds a little piece of our family&rsquo;s love of crafting, ready to bring joy to your tiny artist.</p></div>
@@ -294,7 +329,7 @@ html=f'''<!doctype html>
 </main>
 
 <footer class="site-footer"><div class="wrap">
- <a class="brand" href="#top"><picture><source type="image/webp" srcset="img/logo-solid-96.webp"><img src="img/logo-solid-96.png" width="48" height="48" alt="" loading="lazy"></picture><span>Three Tiny Brushes</span></a>
+ <a class="brand" href="#top">{FOOTER_LOGO}<span>Three Tiny Brushes</span></a>
  <div class="foot-links">
   <a href="mailto:{EMAIL}">{MAIL_SVG} {EMAIL}</a>
   <a href="{IG}" rel="noopener">{IG_SVG} Instagram</a>
