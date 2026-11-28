@@ -143,7 +143,7 @@ else:
     HERO_CLASS='hero'
 if BFCM_PROMO:
     BFCM_BANNER=f'''<div class="bfcm-banner" role="region" aria-label="Black Friday weekend offer">
- <p><strong>Black Friday weekend:</strong> 40% off all orders through Sunday, Nov 29, with code <span class="promo-code">TTB40</span> <a href="{SQ}/">Shop now</a></p>
+ <p><strong>Black Friday weekend:</strong> 40% off all orders through Sunday, Nov 29. Enter code <span class="promo-code">TTB40</span> at checkout. <a href="{SQ}/">Shop now</a></p>
 </div>
 '''
     if not HOLIDAY:
